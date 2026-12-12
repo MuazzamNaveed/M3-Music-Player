@@ -22,9 +22,9 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           PROJECT_DIR=$(find . -name "settings.gradle.kts" -printf '%h\n' | head -n 1)
           cd "$PROJECT_DIR"
-          if [ ! -f ./gradlew ]; then gradle wrapper; fi
+          gradle wrapper --gradle-version 8.7
           chmod +x ./gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: M3MusicPlayer-APK
