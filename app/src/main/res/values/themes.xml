@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.M3MusicPlayer" parent="android:Theme.Material.NoActionBar" />
+</resources>
