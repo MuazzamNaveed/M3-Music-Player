@@ -20,14 +20,11 @@ jobs:
       - name: Build Debug APK
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle-8.5-bin.zip
+          unzip -q /tmp/gradle-8.5-bin.zip -d /tmp/gradle-8.5
           PROJECT_DIR=$(find . -name "settings.gradle.kts" -printf '%h\n' | head -n 1)
           cd "$PROJECT_DIR"
-          if [ -f ./gradlew ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
+          /tmp/gradle-8.5/gradle-8.5/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: M3MusicPlayer-APK
